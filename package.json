@@ -1,0 +1,74 @@
+{
+  "name": "@jwongart/searxng-search",
+  "version": "0.2.0",
+  "description": "A web search tool that runs independently of OpenClaw's built-in web_search and uses a local SearXNG search engine for completely free searches.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "license": "MIT",
+  "author": "jwongart",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jwong-art/searxng-search.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jwong-art/searxng-search/issues"
+  },
+  "homepage": "https://github.com/jwong-art/searxng-search#readme",
+  "keywords": [
+    "openclaw",
+    "openclaw-plugin",
+    "searxng",
+    "searxng-search",
+    "search",
+    "web-search"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "plugin:build": "npm run build && openclaw plugins build --entry ./dist/index.js",
+    "plugin:validate": "npm run build && openclaw plugins validate --entry ./dist/index.js",
+    "prepublishOnly": "npm run plugin:build && npm run plugin:validate"
+  },
+  "files": [
+    "dist/index.js",
+    "dist/index.d.ts",
+    "openclaw.plugin.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.6.11"
+  },
+  "dependencies": {
+    "typebox": "^1.1.38"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.1",
+    "openclaw": "latest",
+    "typescript": "^5.9.0"
+  },
+  "openclaw": {
+    "extensions": [
+      "./dist/index.js"
+    ],
+    "compat": {
+      "pluginApi": ">=2026.6.11",
+      "minGatewayVersion": "2026.6.11"
+    },
+    "build": {
+      "openclawVersion": "2026.6.11",
+      "pluginSdkVersion": "2026.6.11"
+    },
+    "install": {
+      "npmSpec": "@jwongart/searxng-search",
+      "defaultChoice": "npm",
+      "minHostVersion": ">=2026.6.11"
+    }
+  }
+}
